@@ -1,3 +1,8 @@
 export default function Accessibilite() {
-  return <p>Page en construction</p>;
+  return (
+    <>
+      <h1>Accessibilité</h1>
+      <p>Page en construction</p>
+    </>
+  );
 }

@@ -1,3 +1,8 @@
 export default function DonneesPersonnelles() {
-  return <p>Page en construction</p>;
+  return (
+    <>
+      <h1>Données personnelles</h1>
+      <p>Page en construction</p>
+    </>
+  );
 }

@@ -1,3 +1,8 @@
 export default function MentionsLegales() {
-  return <p>Page en construction</p>;
+  return (
+    <>
+      <h1>Mentions légales</h1>
+      <p>Page en construction</p>
+    </>
+  );
 }
