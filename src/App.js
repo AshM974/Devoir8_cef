@@ -17,6 +17,8 @@ import DonneesPersonnelles from "./pages/legal/DonneesPersonnelles";
 import Accessibilite from "./pages/legal/Accessibilite";
 import Cookies from "./pages/legal/Cookies";
 
+import NotFound from "./pages/NotFound";
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -38,6 +40,9 @@ export default function App() {
         <Route path="/donnees-personnelles" element={<DonneesPersonnelles />} />
         <Route path="/accessibilite" element={<Accessibilite />} />
         <Route path="/cookies" element={<Cookies />} />
+
+        {/* Page 404 */} 
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />
