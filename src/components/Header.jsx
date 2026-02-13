@@ -19,6 +19,10 @@ export default function Header() {
           </li>
         </ul>
       </nav>
+
+      {/* Barre de Recherche */}
+        <input type="text" placeholder="Rechercher un artisan..." />
+        <button type="submit">Rechercher</button>
     </header>
   );
 }
