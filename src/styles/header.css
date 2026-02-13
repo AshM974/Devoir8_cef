@@ -1,0 +1,24 @@
+.header_logo img{
+    height: 150px;
+}
+
+.header_container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+}
+
+.header_navbar ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+
+.header_search {
+    display: flex;
+    gap: 10px;
+}
