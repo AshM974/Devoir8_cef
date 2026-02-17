@@ -1,6 +1,7 @@
 .footer_container{
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 400px;
 }
 .footer_left li{
     list-style-type: none;

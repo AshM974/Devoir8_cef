@@ -1,0 +1,26 @@
+.card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 16px;
+  background-color: white;
+  transition: 0.2s ease;
+  width: 200px;
+
+}
+
+.card:hover {
+  transform: translateY(-4px);
+}
+
+.card_title {
+  margin-bottom: 8px;
+  font-size: 18px;
+}
+
+.card_link {
+  display: inline-block;
+  margin-top: 12px;
+  text-decoration: none;
+  font-weight: bold;
+}
+

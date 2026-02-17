@@ -1,7 +1,11 @@
+import ListeTop from "../components/Liste_top";
+
+import "../styles/listetop.css";
+
 export default function Home() {
   return <div className="home_container">
         <h2>Comment trouver ton artisan ? </h2>
-        
+
           <ol>
               <li>Choisir la catégorie dans le menu.</li>
               <li>Coisir un artisan.</li>
@@ -10,8 +14,8 @@ export default function Home() {
           </ol>
 
         <h2>Le Top des Artisans :</h2>
-
-  
-  
-  </div>;
+        <div className="home_top">
+            <ListeTop/>
+        </div>
+  </div>
 }

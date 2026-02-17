@@ -52,6 +52,20 @@ app.get("/api/artisan/:categorie", async (req, res) => {
   }
 });
 
+
+app.get("/api/artisan_Top" ,async (req, res) => {
+  try{
+       const connection = await mysql.createConnection(dbConfig);
+        const [rows] = await connection.query("SELECT * FROM `liste_artisan` WHERE Top = 'TRUE'");
+  
+  await connection.end();
+  res.json(rows);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ error: "Erreur serveur" });
+  }
+} );
+
 app.listen(3001, () => {
     console.log('Backend lancé sur le port 3001');
 });

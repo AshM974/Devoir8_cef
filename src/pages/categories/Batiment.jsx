@@ -1,5 +1,5 @@
 import Liste from "../../components/Liste";
 
 export default function Batiment() {
-  return <Liste categorie="batiment" />;
+  return <Liste categorie="Bâtiment" />;
 }
