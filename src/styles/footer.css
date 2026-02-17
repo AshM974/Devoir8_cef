@@ -1,0 +1,7 @@
+.footer_container{
+    display: flex;
+    justify-content: space-around;
+}
+.footer_left li{
+    list-style-type: none;
+}

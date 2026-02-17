@@ -1,11 +1,13 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import "./styles/global.css";
+import "./styles/home.css"
 
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import Liste from "./components/Liste";
 
 import Home from "./pages/Home";
-import Liste from "./pages/Liste";
 import Fiche from "./pages/Fiche";
 
 import Batiment from "./pages/categories/Batiment";
@@ -19,6 +21,7 @@ import Accessibilite from "./pages/legal/Accessibilite";
 import Cookies from "./pages/legal/Cookies";
 
 import NotFound from "./pages/NotFound";
+
 
 export default function App() {
   return (

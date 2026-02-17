@@ -1,3 +1,5 @@
+import Liste from "../../components/Liste";
+
 export default function Alimentation() {
-  return <h1>Alimentation</h1>;
+  return <Liste categorie="alimentation" />;
 }

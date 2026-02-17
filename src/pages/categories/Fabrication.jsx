@@ -1,3 +1,5 @@
+import Liste from "../../components/Liste";
+
 export default function Fabrication() {
-  return <h1>Fabrication</h1>;
+  return <Liste categorie="fabrication" />;
 }
