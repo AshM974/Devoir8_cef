@@ -5,17 +5,17 @@ import "../styles/liste.css";
 export default function Liste({ categorie }) {
   const [artisans, setArtisans] = useState([]);
 
-  useEffect(() => {
-    if (!categorie) return;
+ useEffect(() => {
+  if (!categorie) return;
 
-    fetch('http://localhost:3001/api/artisan/' + categorie)
-      .then((res) => res.json())
-      .then((data) => {
-        const list = Array.isArray(data) ? data : data.artisans;
-        setArtisans(list || []);
-      })
-      .catch((err) => console.error(err));
-  }, [categorie]);
+  fetch("http://localhost:3001/api/artisan/categorie/" + categorie)
+    .then((res) => res.json())
+    .then((data) => {
+      const list = Array.isArray(data) ? data : (data?.artisans || []);
+      setArtisans(list);
+    })
+    .catch((err) => console.error(err));
+}, [categorie]);
 
   return (
     <div className="liste_container">
