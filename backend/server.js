@@ -20,7 +20,7 @@ app.get("/api/ping", (req, res) => {
   res.json({ message: "API OK" });
 });
 
-
+/* Lister tout les artisans */
 app.get("/api/artisan", async (req, res) => {
   try {
     const connection = await mysql.createConnection(dbConfig);
@@ -33,10 +33,10 @@ app.get("/api/artisan", async (req, res) => {
   }
 });
 
-
-app.get("/api/artisan/:categorie", async (req, res) => {
+/* Lister tout les artisans par catégorie */
+app.get("/api/artisan/categorie/:categorie", async (req, res) => {
   try {
-    const categorie = req.params.categorie; // ex: batiment
+    const categorie = req.params.categorie;
     const connection = await mysql.createConnection(dbConfig);
 
     const [rows] = await connection.query(
@@ -53,6 +53,28 @@ app.get("/api/artisan/:categorie", async (req, res) => {
 });
 
 
+/* Afficher un Artisan par ID */
+
+app.get("/api/artisan/:id", async (req, res) => {
+   try {
+     const id = Number(req.params.id);
+     const connection = await mysql.createConnection(dbConfig);
+
+     const [rows] = await connection.query("SELECT * FROM liste_artisan WHERE id = ?",
+      [id]
+    );
+
+     await connection.end();
+     res.json(rows[0]);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ error: "Erreur serveur" });
+  }
+});
+
+
+
+/* Lister le Top Artisan */
 app.get("/api/artisan_Top" ,async (req, res) => {
   try{
        const connection = await mysql.createConnection(dbConfig);
@@ -69,3 +91,4 @@ app.get("/api/artisan_Top" ,async (req, res) => {
 app.listen(3001, () => {
     console.log('Backend lancé sur le port 3001');
 });
+

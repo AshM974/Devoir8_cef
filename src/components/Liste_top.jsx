@@ -16,7 +16,7 @@ export default function ListeTop({ }) {
   });
 
   return (
-    <div className="liste_container">
+    <div className="liste_top_container">
 
       {artisans.map((a, index) => (
         <Cards key={a.id ?? index} artisan={a} />
