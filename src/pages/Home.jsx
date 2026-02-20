@@ -3,19 +3,36 @@ import ListeTop from "../components/Liste_top";
 import "../styles/listetop.css";
 
 export default function Home() {
-  return <div className="home_container">
-        <h2>Comment trouver ton artisan ? </h2>
+  return (
+    <main>
+      {/* Section Intro */}
+      <section className="py-5 bg-light">
+        <div className="container text-center">
+          <h1 className="fw-bold mb-3">Trouvez l’artisan qu’il vous faut</h1>
 
-          <ol>
-              <li>Choisir la catégorie dans le menu.</li>
-              <li>Coisir un artisan.</li>
-              <li>Le contacter via le formulaire de contact.</li>
-              <li>Une réponse ser aapportée sous  48 heure.</li>
+          {/* ✅ PAS de <ol> dans <p> */}
+          <ol className="home_steps mx-auto mb-4">
+            <li>Choisir la catégorie dans le menu.</li>
+            <li>Choisir un artisan.</li>
+            <li>Le contacter via le formulaire de contact.</li>
+            <li>Une réponse sera apportée sous 48 heures.</li>
           </ol>
 
-        <h2>Le Top des Artisans :</h2>
-        <div className="home_top">
-            <ListeTop/>
+          <a href="/artisans" className="btn btn-primary btn-lg">
+            Voir tous les artisans
+          </a>
         </div>
-  </div>
+      </section>
+
+      {/* Section Top Artisans */}
+      <section className="py-5">
+        <div className="container">
+          <h2 className="text-center mb-4">Nos artisans les mieux notés ⭐</h2>
+
+          {/* ✅ on ne met plus row ici si ListeTop gère déjà l’affichage */}
+          <ListeTop />
+        </div>
+      </section>
+    </main>
+  );
 }

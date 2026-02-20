@@ -1,44 +1,78 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import logo from "../assets/img/Logo.png";
-import "../styles/global.css";
-import "../styles/header.css"
 
 export default function Header() {
   return (
     <header>
-      <div className="header_container">
-        <div className="header_logo">
-          <img src={logo} alt="Logo du Site"/>
-        </div>
-        <div className="header_navbar"> 
-          <nav>
-            <ul>
-              <li>
-                <NavLink to="/batiment">Bâtiment</NavLink>
+      <nav className="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+        <div className="container">
+
+          {/* Logo */}
+          <Link to="/" className="navbar-brand d-flex align-items-center gap-2">
+            <img src={logo} alt="Logo du site" style={{ height: "40px" }} />
+            <span className="fw-bold">Mon Artisan</span>
+          </Link>
+
+          {/* Burger menu */}
+          <button
+            className="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span className="navbar-toggler-icon"></span>
+          </button>
+
+          {/* Menu */}
+          <div className="collapse navbar-collapse" id="navbarNav">
+            <ul className="navbar-nav me-auto mb-2 mb-lg-0">
+
+              <li className="nav-item">
+                <NavLink to="/batiment" className="nav-link">
+                  Bâtiment
+                </NavLink>
               </li>
-              <li>
-                <NavLink to="/services">Services</NavLink>
+
+              <li className="nav-item">
+                <NavLink to="/services" className="nav-link">
+                  Services
+                </NavLink>
               </li>
-              <li>
-                <NavLink to="/fabrication">Fabrication</NavLink>
+
+              <li className="nav-item">
+                <NavLink to="/fabrication" className="nav-link">
+                  Fabrication
+                </NavLink>
               </li>
-              <li>
-                <NavLink to="/alimentation">Alimentation</NavLink>
+
+              <li className="nav-item">
+                <NavLink to="/alimentation" className="nav-link">
+                  Alimentation
+                </NavLink>
               </li>
+
             </ul>
-          </nav>
 
+            {/* Barre de recherche */}
+            <form className="d-flex" onSubmit={(e) => e.preventDefault()}>
+              <input
+                className="form-control me-2"
+                type="search"
+                placeholder="Rechercher un artisan..."
+                aria-label="Search"
+              />
+              <button className="btn btn-outline-primary" type="submit">
+                Rechercher
+              </button>
+            </form>
+
+          </div>
 
         </div>
-
-      
-
-      {/* Barre de Recherche */}
-        <div className="header_search">
-          <input type="text" placeholder="Rechercher un artisan..." />
-          <button type="submit">Rechercher</button>
-        </div>
-      </div>
+      </nav>
     </header>
   );
 }

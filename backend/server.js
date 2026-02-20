@@ -56,22 +56,25 @@ app.get("/api/artisan/categorie/:categorie", async (req, res) => {
 /* Afficher un Artisan par ID */
 
 app.get("/api/artisan/:id", async (req, res) => {
-   try {
-     const id = Number(req.params.id);
-     const connection = await mysql.createConnection(dbConfig);
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id)) {
+      return res.status(400).json({ error: "ID invalide" });
+    }
 
-     const [rows] = await connection.query("SELECT * FROM liste_artisan WHERE id = ?",
+    const connection = await mysql.createConnection(dbConfig);
+    const [rows] = await connection.query(
+      "SELECT * FROM liste_artisan WHERE id = ?",
       [id]
     );
+    await connection.end();
 
-     await connection.end();
-     res.json(rows[0]);
+    res.json(rows[0] || null);
   } catch (error) {
     console.log(error);
     res.status(500).json({ error: "Erreur serveur" });
   }
 });
-
 
 
 /* Lister le Top Artisan */
