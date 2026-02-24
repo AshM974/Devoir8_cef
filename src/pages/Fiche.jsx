@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import FormArtisan from "../components/FormArtisan";
 
 export default function Fiche() {
   const { id } = useParams();
@@ -34,6 +35,9 @@ export default function Fiche() {
           <p className="mb-0"><strong>Note :</strong> ⭐ {artisan.Note}</p>
         </div>
       </div>
+
+      <FormArtisan artisanNom={artisan.Nom} />
+
     </div>
   );
 }
