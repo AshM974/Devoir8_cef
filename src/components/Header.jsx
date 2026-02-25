@@ -9,8 +9,7 @@ export default function Header() {
 
           {/* Logo */}
           <Link to="/" className="navbar-brand d-flex align-items-center gap-2">
-            <img src={logo} alt="Logo du site" style={{ height: "40px" }} />
-            <span className="fw-bold">Mon Artisan</span>
+            <img src={logo} alt="Logo du site" style={{ height: "90px" }} />
           </Link>
 
           {/* Burger menu */}

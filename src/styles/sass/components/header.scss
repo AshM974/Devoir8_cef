@@ -1,0 +1,83 @@
+@use "../base/variables" as *;
+
+header {
+  .navbar {
+    background: $white !important;
+    border-bottom: 3px solid $primary;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .bg-light {
+    background: $white !important;
+  }
+
+  /* Logo */
+  .navbar-brand {
+    padding: 0;
+    display: flex;
+    align-items: center;
+
+    img {
+      height: 90px; /* cohérent avec ton JSX */
+      width: auto;
+      display: block;
+    }
+  }
+
+  /* Liens menu */
+  .nav-link {
+    color: $ink !important;
+    font-weight: 500;
+
+    &:hover {
+      color: $primary !important;
+      text-decoration: none;
+    }
+
+    &.active {
+      color: $primary-dark !important;
+      font-weight: 700;
+    }
+  }
+
+  /* Champ recherche */
+  .form-control {
+    border: 1px solid $border;
+    border-radius: 10px;
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba(0, 116, 199, 0.18);
+    }
+  }
+
+  /* Bouton recherche */
+  .btn-outline-primary {
+    border-color: $primary !important;
+    color: $primary !important;
+    border-radius: 10px;
+    font-weight: 600;
+
+    &:hover {
+      background: $primary !important;
+      color: $white !important;
+    }
+  }
+
+  /* Burger */
+  .navbar-toggler {
+    border-color: rgba(56, 64, 80, 0.25);
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(0, 116, 199, 0.18);
+    }
+  }
+
+  /* Optionnel : éviter que le menu soit collé au logo sur desktop */
+  @media (min-width: $desktop) {
+    .navbar-nav {
+      gap: 4px;
+    }
+  }
+}
