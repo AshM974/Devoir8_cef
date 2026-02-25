@@ -5,6 +5,9 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import "./styles/global.css";
 import "./styles/home.css"
 
+import "./styles/sass/global.scss";
+
+
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Liste from "./components/Liste";
