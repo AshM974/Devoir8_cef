@@ -1,0 +1,77 @@
+@use "../base/variables" as *;
+
+/* Grilles de listes (Liste + ListeTop) */
+.liste_container,
+.listetop_container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 24px 0 40px;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: $desktop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* lien qui wrap la card */
+.card_link {
+  display: block;
+}
+
+/* Card */
+.card {
+  background: $white;
+  border: 1px solid $border;
+  border-radius: $radius;
+  padding: 16px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+  }
+
+  .card_title {
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: $primary-dark;
+  }
+
+  p {
+    margin: 6px 0;
+    color: $ink;
+    line-height: 1.4;
+
+    strong {
+      color: $primary-dark;
+      font-weight: 700;
+    }
+  }
+}
+
+/* CTA dans la card (si tu as un bouton/lien .card_cta) */
+.card_cta {
+  margin-top: 12px;
+  display: block;
+  text-align: center;
+
+  background: $primary;
+  color: $white;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+
+  &:hover {
+    background: $primary-dark;
+    text-decoration: none;
+  }
+}
