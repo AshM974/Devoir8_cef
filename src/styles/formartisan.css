@@ -37,3 +37,16 @@
   font-size: 20px;
   cursor: pointer;
 }
+
+.form_group{
+  margin-bottom: 20px;
+}
+
+.form_group label{
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form_button{
+  text-align: center;
+}

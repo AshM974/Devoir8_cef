@@ -19,14 +19,14 @@ export default function FormArtisan({ artisanNom }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log(formData);
-    setOpen(false); // ferme le popup après envoi (tu peux enlever si tu veux)
+    setOpen(false); 
   };
 
   const close = () => setOpen(false);
 
   return (
     <>
-      {/* ✅ Bouton qui ouvre le formulaire */}
+      
       <button type="button" className="btn_open_form" onClick={() => setOpen(true)}>
         Contacter l’artisan
       </button>
@@ -100,10 +100,12 @@ export default function FormArtisan({ artisanNom }) {
                   required
                 />
               </div>
-
-              <button type="submit" className="btn_submit">
+              <div className="form_button">
+                <button type="submit" className="btn_submit">
+              
                 Envoyer la demande
               </button>
+              </div>
             </form>
           </div>
         </div>
