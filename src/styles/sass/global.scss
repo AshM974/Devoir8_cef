@@ -1,7 +1,18 @@
 @use "./base/variables" as *;
+
 @use "./components/header";
 @use "./components/footer";
 @use "./components/cards";
+@use "./components/liste";
+@use "./components/listetop.scss";
+@use "./components/formartisan.scss";
+
+
+// ✅ pages
+@use "./pages/home";
+
+
+
 /* RESET */
 
 *,

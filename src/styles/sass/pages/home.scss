@@ -1,0 +1,39 @@
+@use "../base/variables" as *;
+
+.home_main {
+  padding: 16px;
+}
+
+
+
+
+
+/* Liste des étapes */
+.home_steps {
+  max-width: 650px;
+  text-align: left;
+  padding-left: 1.2rem;
+
+  li {
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
+}
+
+/* Optionnel : un peu d’air sur le bouton */
+
+
+section.bg-light {
+
+  a.btn.btn-primary.btn-lg {
+    background-color: $primary !important;
+    border-color: $primary !important; 
+    margin-top: 0.5rem;
+  }
+
+  a.btn.btn-primary.btn-lg:hover {
+    background-color: $primary-dark !important;
+    border-color: $primary-dark !important;
+  }
+
+}

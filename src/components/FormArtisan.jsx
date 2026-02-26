@@ -1,5 +1,4 @@
 import { useState } from "react";
-import "../styles/formartisan.css";
 
 export default function FormArtisan({ artisanNom }) {
   const [open, setOpen] = useState(false);

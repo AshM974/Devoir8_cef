@@ -1,5 +1,9 @@
 import Liste from "../../components/Liste";
 
 export default function Batiment() {
-  return <Liste categorie="Bâtiment" />
+  return (
+    <section className="categorie_page categorie_page--batiment">
+      <Liste categorie="Bâtiment" />
+    </section>
+  );
 }

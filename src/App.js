@@ -2,8 +2,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import 'bootstrap/dist/css/bootstrap.min.css';
 
-import "./styles/global.css";
-import "./styles/home.css"
 
 import "./styles/sass/global.scss";
 

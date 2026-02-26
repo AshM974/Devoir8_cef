@@ -1,0 +1,27 @@
+@use "../base/variables" as *;
+
+/* Grille commune Liste + ListeTop */
+.liste_container,
+.listetop_container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 24px 0 40px;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media (min-width: $desktop) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Titre catégorie */
+.liste_container h1 {
+  grid-column: 1 / -1;
+  margin-bottom: 24px;
+}

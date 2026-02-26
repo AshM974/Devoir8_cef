@@ -18,26 +18,48 @@ export default function Fiche() {
   }, [id]);
 
   if (error) {
-    return <div className="container py-4 alert alert-danger">Erreur : {error}</div>;
+    return <div className="fiche fiche_state fiche_state--error">Erreur : {error}</div>;
   }
 
   if (!artisan) {
-    return <div className="container py-4">Chargement...</div>;
+    return <div className="fiche fiche_state">Chargement...</div>;
   }
 
   return (
-    <div className="container py-4">
-      <div className="card shadow-sm">
-        <div className="card-body">
-          <h1 className="h3">{artisan.Nom}</h1>
-          <p className="mb-1"><strong>Spécialité :</strong> {artisan["Spécialité"]}</p>
-          <p className="mb-1"><strong>Ville :</strong> {artisan.Ville}</p>
-          <p className="mb-0"><strong>Note :</strong> ⭐ {artisan.Note}</p>
-        </div>
-      </div>
+    <main className="fiche">
+      <header className="fiche_header">
+        <h1 className="fiche_title">{artisan.Nom}</h1>
+        <p className="fiche_meta">
+          <span><strong>Spécialité :</strong> {artisan["Spécialité"]}</span>
+          <span><strong>Ville :</strong> {artisan.Ville}</span>
+          <span><strong>Note :</strong> ⭐ {artisan.Note}</span>
+        </p>
+      </header>
 
-      <FormArtisan artisanNom={artisan.Nom} />
+      <section className="fiche_grid">
+        {/* Colonne gauche */}
+        <article className="fiche_card">
+          <h2 className="fiche_card_title">Détails</h2>
 
-    </div>
+          <p className="fiche_line">
+            <strong>Spécialité :</strong> {artisan["Spécialité"]}
+          </p>
+          <p className="fiche_line">
+            <strong>Ville :</strong> {artisan.Ville}
+          </p>
+          <p className="fiche_line">
+            <strong>Note :</strong> ⭐ {artisan.Note}
+          </p>
+        </article>
+
+        {/* Colonne droite */}
+        <aside className="fiche_aside">
+          <div className="fiche_card">
+            <h2 className="fiche_card_title">Contact</h2>
+            <FormArtisan artisanNom={artisan.Nom} />
+          </div>
+        </aside>
+      </section>
+    </main>
   );
 }

@@ -1,6 +1,5 @@
 import ListeTop from "../components/Liste_top";
 
-import "../styles/listetop.css";
 
 export default function Home() {
   return (
