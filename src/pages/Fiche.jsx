@@ -30,13 +30,13 @@ export default function Fiche() {
       <header className="fiche_header">
         <h1 className="fiche_title">{artisan.Nom}</h1>
         <p className="fiche_meta">
-          <span><strong>Spécialité :</strong> {artisan["Spécialité"]}</span>
-          <span><strong>Ville :</strong> {artisan.Ville}</span>
-          <span><strong>Note :</strong> ⭐ {artisan.Note}</span>
+          {artisan["A Propos"]}
         </p>
       </header>
 
       <section className="fiche_grid">
+
+        
         {/* Colonne gauche */}
         <article className="fiche_card">
           <h2 className="fiche_card_title">Détails</h2>

@@ -1,0 +1,29 @@
+@use "../base/variables" as *;
+
+/* container principal */
+.fiche {
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 20px;
+  padding: 28px;
+  background: #fff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+}
+/* grille 2 colonnes */
+.fiche_grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+/* ✅ cadre gauche + droite */
+.fiche_card {
+  border: 2px solid #111;
+  border-radius: 16px;
+  padding: 20px;
+  background: #fff;
+}
