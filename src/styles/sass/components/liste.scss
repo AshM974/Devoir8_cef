@@ -1,27 +1,36 @@
 @use "../base/variables" as *;
 
-/* Grille commune Liste + ListeTop */
-.liste_container,
-.listetop_container {
-  width: min(1100px, 92%);
+.liste_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.liste_cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+
+  width: 100%;           /* ✅ important */
+  max-width: 1100px;     /* ✅ option : limite propre */
   margin: 0 auto;
-  padding: 24px 0 40px;
+}
 
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
+/* ✅ chaque card dans le flex : ne rétrécit pas */
+.card_link {
+  flex: 0 0 100%;
+}
 
-  @media (min-width: $tablet) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  @media (min-width: $desktop) {
-    grid-template-columns: repeat(3, 1fr);
+@media (min-width: $tablet) {
+  .card_link {
+    flex-basis: calc(50% - 12px);
   }
 }
 
-/* Titre catégorie */
-.liste_container h1 {
-  grid-column: 1 / -1;
-  margin-bottom: 24px;
+@media (min-width: $desktop) {
+  .card_link {
+    flex-basis: calc(33.333% - 16px);
+  }
 }

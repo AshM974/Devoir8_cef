@@ -19,7 +19,7 @@ header {
     align-items: center;
 
     img {
-      height: 90px; /* cohérent avec ton JSX */
+      height: 90px; 
       width: auto;
       display: block;
     }
@@ -74,7 +74,7 @@ header {
     }
   }
 
-  /* Optionnel : éviter que le menu soit collé au logo sur desktop */
+  
   @media (min-width: $desktop) {
     .navbar-nav {
       gap: 4px;
