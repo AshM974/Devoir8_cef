@@ -76,6 +76,31 @@ app.get("/api/artisan/:id", async (req, res) => {
   }
 });
 
+/* Rechercher un artisan par nom */
+app.get("/api/recherche", async (req, res) => {
+  try {
+    const nom = String(req.query.nom ?? "").trim();
+
+    if (!nom) {
+      return res.json([]); // pas de recherche => liste vide
+    }
+
+    const connection = await mysql.createConnection(dbConfig);
+
+    // Recherche sur le champ "Nom" (comme demandé dans le brief)
+    const [rows] = await connection.query(
+      "SELECT * FROM liste_artisan WHERE Nom LIKE ?",
+      [`%${nom}%`]
+    );
+
+    await connection.end();
+    res.json(rows);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Erreur serveur" });
+  }
+});
+
 
 /* Lister le Top Artisan */
 app.get("/api/artisan_Top" ,async (req, res) => {

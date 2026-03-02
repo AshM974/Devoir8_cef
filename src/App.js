@@ -12,6 +12,7 @@ import Liste from "./components/Liste";
 
 import Home from "./pages/Home";
 import Fiche from "./pages/Fiche";
+import Recherche from "./pages/Recherche";
 
 import Batiment from "./pages/categories/Batiment";
 import Services from "./pages/categories/Services";
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/artisans" element={<Liste />} />
         <Route path="/artisan/:id" element={<Fiche />} />
+        <Route path="/recherche" element={<Recherche />} />
 
         {/* Catégories */}
         <Route path="/batiment" element={<Batiment />} />

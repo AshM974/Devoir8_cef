@@ -1,7 +1,21 @@
-import { NavLink, Link } from "react-router-dom";
+import { NavLink, Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
 import logo from "../assets/img/Logo.png";
 
 export default function Header() {
+
+  const [search, setSearch] = useState("");
+  const navigate = useNavigate();
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+
+    if (!search.trim()) return;
+
+    navigate(`/recherche?q=${search}`);
+    setSearch("");
+  };
+
   return (
     <header>
       <nav className="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
@@ -56,12 +70,14 @@ export default function Header() {
             </ul>
 
             {/* Barre de recherche */}
-            <form className="d-flex" onSubmit={(e) => e.preventDefault()}>
+            <form className="d-flex" onSubmit={handleSubmit}>
               <input
                 className="form-control me-2"
                 type="search"
                 placeholder="Rechercher un artisan..."
                 aria-label="Search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
               />
               <button className="btn btn-outline-primary" type="submit">
                 Rechercher
