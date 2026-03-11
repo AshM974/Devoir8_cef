@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Helmet } from "react-helmet";
 import { useLocation } from "react-router-dom";
 import Cards from "../components/Cards";
 
@@ -33,7 +34,17 @@ export default function Recherche() {
   }, [query]);
 
   return (
-    <div className="liste_container">
+    <section>
+
+      <Helmet>
+        <title>Résultats de recherche - Trouve ton artisan</title>
+        <meta
+          name="description"
+          content="Retrouvez les artisans correspondant à votre recherche sur Trouve ton artisan."
+        />
+      </Helmet>
+
+          <div className="liste_container">
       <h1>Résultats pour : "{query}"</h1>
 
       {loading && <p>Chargement…</p>}
@@ -47,5 +58,7 @@ export default function Recherche() {
         <Cards key={a.id ?? index} artisan={a} />
       ))}
     </div>
+
+    </section>
   );
 }

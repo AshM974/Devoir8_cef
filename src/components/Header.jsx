@@ -16,6 +16,8 @@ export default function Header() {
     setSearch("");
   };
 
+  
+
   return (
     <header>
       <nav className="navbar navbar-expand-lg navbar-light bg-light shadow-sm">

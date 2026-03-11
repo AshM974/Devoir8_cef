@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import FormArtisan from "../components/FormArtisan";
@@ -14,52 +15,59 @@ export default function Fiche() {
         return res.json();
       })
       .then((data) => setArtisan(data))
-      .catch((err) => setError(String(err)));
+      .catch(() => setError("Impossible de charger la fiche artisan."));
   }, [id]);
 
   if (error) {
-    return <div className="fiche fiche_state fiche_state--error">Erreur : {error}</div>;
+    return (
+      <>
+        <Helmet>
+          <title>Erreur fiche artisan - Trouve ton artisan</title>
+          <meta
+            name="description"
+            content="Une erreur est survenue lors du chargement de la fiche artisan."
+          />
+        </Helmet>
+        <main className="container py-5">
+          <p>{error}</p>
+        </main>
+      </>
+    );
   }
 
   if (!artisan) {
-    return <div className="fiche fiche_state">Chargement...</div>;
+    return (
+      <>
+        <Helmet>
+          <title>Chargement... - Trouve ton artisan</title>
+          <meta
+            name="description"
+            content="Chargement de la fiche artisan."
+          />
+        </Helmet>
+        <main className="container py-5">
+          <p>Chargement...</p>
+        </main>
+      </>
+    );
   }
 
   return (
-    <main className="fiche">
-      <header className="fiche_header">
-        <h1 className="fiche_title">{artisan.Nom}</h1>
-        <p className="fiche_meta">
-          {artisan["A Propos"]}
-        </p>
-      </header>
+    <>
+      <Helmet>
+        <title>
+          {artisan.nom} - {artisan.specialite} | Trouve ton artisan
+        </title>
+        <meta
+          name="description"
+          content={`${artisan.nom}, artisan spécialisé en ${artisan.specialite} à ${artisan.ville || artisan.localisation}. Découvrez sa fiche et contactez-le facilement.`}
+        />
+      </Helmet>
 
-      <section className="fiche_grid">
-
-        
-        {/* Colonne gauche */}
-        <article className="fiche_card">
-          <h2 className="fiche_card_title">Détails</h2>
-
-          <p className="fiche_line">
-            <strong>Spécialité :</strong> {artisan["Spécialité"]}
-          </p>
-          <p className="fiche_line">
-            <strong>Ville :</strong> {artisan.Ville}
-          </p>
-          <p className="fiche_line">
-            <strong>Note :</strong> ⭐ {artisan.Note}
-          </p>
-        </article>
-
-        {/* Colonne droite */}
-        <aside className="fiche_aside">
-          <div className="fiche_card">
-            <h2 className="fiche_card_title">Contact</h2>
-            <FormArtisan artisanNom={artisan.Nom} />
-          </div>
-        </aside>
-      </section>
-    </main>
+      <main>
+        {/* ton contenu actuel de fiche */}
+        <FormArtisan artisanNom={artisan.nom} />
+      </main>
+    </>
   );
 }
