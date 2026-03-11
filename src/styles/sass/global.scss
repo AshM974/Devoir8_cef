@@ -8,10 +8,12 @@
 @use "./components/formartisan.scss";
 
 
-// ✅ pages
+// pages
 @use "./pages/home";
 @use "./pages/fiche";
 
+// légales
+@use "./legales/constructor.scss";
 
 /* RESET */
 
