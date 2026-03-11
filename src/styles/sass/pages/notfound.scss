@@ -1,0 +1,59 @@
+@use "../base/variables" as *;
+
+/* On centre le contenu */
+.notfound_page {
+  min-height: calc(100vh - 140px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $bg;
+  padding: 40px 20px;
+}
+
+/* Bloc 404 */
+.notfound_container {
+  width: min(600px, 95%);
+  background: $white;
+  padding: 50px 35px;
+  text-align: center;
+  border-radius: $radius;
+  border: 1px solid $border;
+  box-shadow: $shadow;
+}
+
+/* Titres */
+.notfound_container h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  color: $primary;
+  margin-bottom: 10px;
+}
+
+.notfound_container h2 {
+  font-size: 1.6rem;
+  color: $ink;
+  margin-bottom: 15px;
+}
+
+.notfound_container p {
+  color: $ink;
+  opacity: 0.8;
+  margin-bottom: 30px;
+}
+
+/* Bouton */
+.notfound_btn {
+  display: inline-block;
+  padding: 12px 22px;
+  background: $primary;
+  color: $white;
+  border-radius: $radius;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.2s ease;
+
+  &:hover {
+    background: $primary-dark;
+    transform: translateY(-2px);
+  }
+}

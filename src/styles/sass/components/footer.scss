@@ -1,0 +1,40 @@
+@use "../base/variables" as *;
+
+footer {
+  background: $white !important;
+  border-top: 1px solid $border !important;
+}
+
+/* Titres */
+footer h5 {
+  color: $primary-dark;
+  font-weight: 700;
+}
+
+/* Liens */
+footer a {
+  color: $primary;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $primary-dark;
+    text-decoration: underline;
+  }
+}
+
+/* Address */
+footer address {
+  font-style: normal;
+  line-height: 1.6;
+  color: $ink;
+}
+
+/* Ligne séparation */
+footer hr {
+  border-color: $border;
+}
+
+/* Bas de footer */
+footer .text-muted {
+  color: rgba(56, 64, 80, 0.7) !important;
+}

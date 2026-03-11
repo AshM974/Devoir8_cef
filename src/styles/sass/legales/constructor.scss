@@ -1,0 +1,21 @@
+@use "../base/variables" as *;
+
+.constructor{
+    text-align: center;
+    border: 3px solid rgba(56, 64, 80, 0.7);
+    width: 1000px;
+
+    section{
+    margin: 100px;
+    justify-items: center;
+}
+
+    p{
+        font-weight: bold;
+        color: $primary;
+    }
+
+}
+
+
+
