@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const mysql = require('mysql2/promise');
+const nodemailer = require("nodemailer");
+
 
 const app = express();
 
@@ -120,3 +122,40 @@ app.listen(3001, () => {
     console.log('Backend lancé sur le port 3001');
 });
 
+
+/* Formulaire d'envoi d'email à un artisan */
+app.post("/api/contact", async (req, res) => {
+
+  const { nom, email, objet, message, artisanEmail } = req.body;
+
+  try {
+
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: "tonmail@gmail.com",
+        pass: "motdepasse"
+      }
+    });
+
+    await transporter.sendMail({
+      from: email,
+      to: artisanEmail,
+      subject: objet,
+      text: `
+Nom : ${nom}
+Email : ${email}
+
+Message :
+${message}
+`
+    });
+
+    res.json({ message: "Email envoyé" });
+
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: "Erreur envoi email" });
+  }
+
+});
